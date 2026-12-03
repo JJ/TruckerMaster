@@ -5,11 +5,13 @@ from camionero import Camionero
 from disponibilidad import Disponibilidad
 from viaje import Viaje
 
+type ViajesPorFecha = dict[date, Viaje]
+
 
 @dataclass
 class Oficina:
     camioneros_por_identificador: dict[str, Camionero]
-    viajes_por_camionero: dict[str, dict[date, Viaje]]
+    viajes_por_camionero: dict[str, ViajesPorFecha]
 
     def asignar(self, identificador: str, fecha: date, viaje: Viaje) -> None:
         camionero = self.camioneros_por_identificador[identificador]

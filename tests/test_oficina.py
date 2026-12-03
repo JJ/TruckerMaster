@@ -1,3 +1,5 @@
+from datetime import date
+
 from camionero import Camionero
 from destinatario import Destinatario
 from disponibilidad import Disponibilidad
@@ -29,15 +31,15 @@ def test_creacion_oficina_con_camioneros_y_viajes() -> None:
     )
 
     nombre_camionero = "Manolo"
-    mes = 12
+    fecha = date(2026, 12, 3)
 
     oficina = Oficina(
         camioneros_por_identificador={nombre_camionero: camionero},
-        viajes_por_camionero={nombre_camionero: {mes: [viaje]}},
+        viajes_por_camionero={nombre_camionero: {fecha: viaje}},
     )
 
     assert oficina.camioneros_por_identificador[nombre_camionero] == camionero
-    assert oficina.viajes_por_camionero[nombre_camionero][mes] == [viaje]
+    assert oficina.viajes_por_camionero[nombre_camionero][fecha] == viaje
 
 
 def test_creacion_oficina_vacia() -> None:
