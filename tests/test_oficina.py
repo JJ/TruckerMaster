@@ -28,11 +28,11 @@ def test_creacion_oficina_con_camioneros_y_viajes() -> None:
         destinatario=destinatario,
     )
 
-    id_camionero = "CAM-01"
+    nombre_camionero = "Manolo"
     mes = 12
 
     oficina = Oficina(
-        camioneros_por_identificador={id_camionero: camionero},
+        camioneros_por_identificador={nombre_camionero: camionero},
         viajes_por_camionero={id_camionero: {mes: [viaje]}},
     )
 
