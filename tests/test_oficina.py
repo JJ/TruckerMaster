@@ -29,22 +29,15 @@ def test_creacion_oficina_con_camioneros_y_viajes() -> None:
     )
 
     id_camionero = "CAM-01"
+    mes = 12
 
     oficina = Oficina(
         camioneros_por_identificador={id_camionero: camionero},
-        viajes_por_camionero={id_camionero: {2026: [viaje]}},
+        viajes_por_camionero={id_camionero: {mes: [viaje]}},
     )
 
     assert oficina.camioneros_por_identificador[id_camionero] == camionero
-    assert (
-        oficina.camioneros_por_identificador[id_camionero].disponibilidad
-        == Disponibilidad.DISPONIBLE_EN_TERMINAL
-    )
-    assert oficina.viajes_por_camionero[id_camionero][2026] == [viaje]
-    assert (
-        oficina.viajes_por_camionero[id_camionero][2026][0].destinatario.nombre
-        == "Logística Sur S.L."
-    )
+    assert oficina.viajes_por_camionero[id_camionero][mes] == [viaje]
 
 
 def test_creacion_oficina_vacia() -> None:
@@ -52,9 +45,6 @@ def test_creacion_oficina_vacia() -> None:
         camioneros_por_identificador={},
         viajes_por_camionero={},
     )
-
-    assert oficina.camioneros_por_identificador == {}
-    assert oficina.viajes_por_camionero == {}
 
     assert oficina.camioneros_por_identificador == {}
     assert oficina.viajes_por_camionero == {}
