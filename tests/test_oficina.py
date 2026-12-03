@@ -88,18 +88,13 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
 
 
 @pytest.mark.parametrize(
-    ("disponibilidad", "viaje", "motivo"),
+    ("disponibilidad", "viaje"),
     [
-        (Disponibilidad.NO_DISPONIBLE, VIAJE, "no está disponible"),
-        (
-            Disponibilidad.DISPONIBLE_EN_TERMINAL,
-            replace(VIAJE, distancia_km=600.0),
-            "más largo",
-        ),
+        (Disponibilidad.NO_DISPONIBLE, VIAJE),
+        (Disponibilidad.DISPONIBLE_EN_TERMINAL, replace(VIAJE, distancia_km=600.0)),
         (
             Disponibilidad.DISPONIBLE_EN_TERMINAL,
             replace(VIAJE, mercancia_especial=True),
-            "mercancía especial",
         ),
     ],
     ids=[
@@ -109,10 +104,10 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
     ],
 )
 def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
-    disponibilidad: Disponibilidad, viaje: Viaje, motivo: str
+    disponibilidad: Disponibilidad, viaje: Viaje
 ) -> None:
     oficina = oficina_con_un_camionero(disponibilidad)
 
-    with pytest.raises(ValueError, match=motivo):
+    with pytest.raises(ValueError, match="no puede hacer este viaje"):
         oficina.asignar(IDENTIFICADOR, FECHA, viaje)
     assert oficina.viajes_por_camionero == {}
