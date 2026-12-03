@@ -33,11 +33,11 @@ def test_creacion_oficina_con_camioneros_y_viajes() -> None:
 
     oficina = Oficina(
         camioneros_por_identificador={nombre_camionero: camionero},
-        viajes_por_camionero={id_camionero: {mes: [viaje]}},
+        viajes_por_camionero={nombre_camionero: {mes: [viaje]}},
     )
 
-    assert oficina.camioneros_por_identificador[id_camionero] == camionero
-    assert oficina.viajes_por_camionero[id_camionero][mes] == [viaje]
+    assert oficina.camioneros_por_identificador[nombre_camionero] == camionero
+    assert oficina.viajes_por_camionero[nombre_camionero][mes] == [viaje]
 
 
 def test_creacion_oficina_vacia() -> None:
