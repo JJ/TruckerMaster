@@ -1,11 +1,37 @@
 from datetime import date
 
+import pytest
+
 from camionero import Camionero
 from destinatario import Destinatario
 from disponibilidad import Disponibilidad
 from oficina import Oficina
 from preferencias import Preferencias
 from viaje import Viaje
+
+IDENTIFICADOR = "CAM-01"
+FECHA = date(2026, 12, 3)
+VIAJE = Viaje(
+    identificador="VIAJE-100",
+    distancia_km=320.5,
+    rentabilidad_euros=450.0,
+    mercancia_especial=False,
+    destinatario=Destinatario(identificador="DEST-01", nombre="Logística Sur S.L."),
+)
+
+
+def oficina_con_un_camionero(disponibilidad: Disponibilidad) -> Oficina:
+    camionero = Camionero(
+        preferencias=Preferencias(
+            distancia_max_km=500.0,
+            acepta_mercancia_especial=True,
+        ),
+        disponibilidad=disponibilidad,
+    )
+    return Oficina(
+        camioneros_por_identificador={IDENTIFICADOR: camionero},
+        viajes_por_camionero={},
+    )
 
 
 def test_creacion_oficina_con_camioneros_y_viajes() -> None:
@@ -49,4 +75,20 @@ def test_creacion_oficina_vacia() -> None:
     )
 
     assert oficina.camioneros_por_identificador == {}
+    assert oficina.viajes_por_camionero == {}
+
+
+def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
+    oficina = oficina_con_un_camionero(Disponibilidad.DISPONIBLE_EN_TERMINAL)
+
+    oficina.asignar(IDENTIFICADOR, FECHA, VIAJE)
+
+    assert oficina.viajes_por_camionero[IDENTIFICADOR] == {FECHA: VIAJE}
+
+
+def test_asignar_a_un_camionero_no_disponible_da_error() -> None:
+    oficina = oficina_con_un_camionero(Disponibilidad.NO_DISPONIBLE)
+
+    with pytest.raises(ValueError, match="no está disponible"):
+        oficina.asignar(IDENTIFICADOR, FECHA, VIAJE)
     assert oficina.viajes_por_camionero == {}
