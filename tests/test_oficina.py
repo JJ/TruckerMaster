@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -86,9 +87,23 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
     assert oficina.viajes_por_camionero[IDENTIFICADOR] == {FECHA: VIAJE}
 
 
-def test_asignar_a_un_camionero_no_disponible_da_error() -> None:
-    oficina = oficina_con_un_camionero(Disponibilidad.NO_DISPONIBLE)
+@pytest.mark.parametrize(
+    ("disponibilidad", "viaje", "motivo"),
+    [
+        (Disponibilidad.NO_DISPONIBLE, VIAJE, "no está disponible"),
+        (
+            Disponibilidad.DISPONIBLE_EN_TERMINAL,
+            replace(VIAJE, distancia_km=600.0),
+            "más largo",
+        ),
+    ],
+    ids=["camionero no disponible", "viaje más largo de lo que acepta"],
+)
+def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
+    disponibilidad: Disponibilidad, viaje: Viaje, motivo: str
+) -> None:
+    oficina = oficina_con_un_camionero(disponibilidad)
 
-    with pytest.raises(ValueError, match="no está disponible"):
-        oficina.asignar(IDENTIFICADOR, FECHA, VIAJE)
+    with pytest.raises(ValueError, match=motivo):
+        oficina.asignar(IDENTIFICADOR, FECHA, viaje)
     assert oficina.viajes_por_camionero == {}
