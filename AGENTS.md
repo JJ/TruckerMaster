@@ -2,7 +2,7 @@
 
 Estas instrucciones son para cualquier agente (Claude Code, Copilot, Codex...) que trabaje en este repositorio. Complementan [CONTRIBUTING.md](CONTRIBUTING.md), que también hay que seguir.
 
-El idioma del proyecto es el español: commits, issues y pull requests se escriben en español.
+El idioma del proyecto es el español: commits, issues, pull requests y código se escriben en español.
 
 ## Commits
 
