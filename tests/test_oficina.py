@@ -6,7 +6,7 @@ from preferencias import Preferencias
 from viaje import Viaje
 
 
-def test_creacion_oficina_con_camioneros_y_viajes():
+def test_creacion_oficina_con_camioneros_y_viajes() -> None:
     preferencias = Preferencias(
         distancia_max_km=500.0,
         acepta_mercancia_especial=True,
@@ -47,11 +47,14 @@ def test_creacion_oficina_con_camioneros_y_viajes():
     )
 
 
-def test_creacion_oficina_vacia():
+def test_creacion_oficina_vacia() -> None:
     oficina = Oficina(
         camioneros_por_identificador={},
         viajes_por_camionero={},
     )
+
+    assert oficina.camioneros_por_identificador == {}
+    assert oficina.viajes_por_camionero == {}
 
     assert oficina.camioneros_por_identificador == {}
     assert oficina.viajes_por_camionero == {}
