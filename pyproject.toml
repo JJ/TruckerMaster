@@ -22,10 +22,18 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+addopts = "--cov=src --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 45
 
 [tool.taskipy.tasks]
 lint = "ruff check ."
 typecheck = "mypy ."
-test = "pytest --cov=src --cov-report=term-missing --cov-fail-under=45"
+test = "pytest"
 check = "task typecheck && task lint"
 install = "uv sync"
