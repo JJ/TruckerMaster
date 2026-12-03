@@ -8,4 +8,3 @@ class Preferencias:
 
     def acepta_distancia(self, distancia_km: float) -> bool:
         return distancia_km <= self.distancia_max_km
-        
