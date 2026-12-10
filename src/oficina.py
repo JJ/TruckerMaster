@@ -18,7 +18,6 @@ class Oficina:
         return (
             camionero.disponibilidad is not Disponibilidad.NO_DISPONIBLE
             and camionero.preferencias.acepta_distancia(viaje.distancia_km)
-            and camionero.preferencias.acepta_mercancia(viaje.mercancia_especial)
         )
 
     def asignar(self, nombre: str, fecha: date, viaje: Viaje) -> None:

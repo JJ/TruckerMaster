@@ -92,16 +92,8 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
     [
         (Disponibilidad.NO_DISPONIBLE, VIAJE),
         (Disponibilidad.DISPONIBLE_EN_TERMINAL, replace(VIAJE, distancia_km=600.0)),
-        (
-            Disponibilidad.DISPONIBLE_EN_TERMINAL,
-            replace(VIAJE, mercancia_especial=True),
-        ),
     ],
-    ids=[
-        "camionero no disponible",
-        "viaje más largo de lo que acepta",
-        "mercancía especial que no acepta",
-    ],
+    ids=["camionero no disponible", "viaje más largo de lo que acepta"],
 )
 def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
     disponibilidad: Disponibilidad, viaje: Viaje
