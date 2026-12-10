@@ -1,12 +1,15 @@
 import tomllib
 import unittest
 from pathlib import Path
+from typing import Any, ClassVar
 
 ROOT = Path(__file__).resolve().parents[1]
 MIN_COVERAGE = 45
 
 
 class TestInfra(unittest.TestCase):
+    config: ClassVar[dict[str, Any]]
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.config = tomllib.loads(
