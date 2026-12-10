@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -88,8 +89,14 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
 
 @pytest.mark.parametrize(
     ("disponibilidad", "viaje"),
-    [(Disponibilidad.NO_DISPONIBLE, VIAJE)],
-    ids=["camionero no disponible"],
+    [
+        (Disponibilidad.NO_DISPONIBLE, VIAJE),
+        (
+            Disponibilidad.DISPONIBLE_EN_TERMINAL,
+            replace(VIAJE, mercancia_especial=True),
+        ),
+    ],
+    ids=["camionero no disponible", "mercancía especial que no acepta"],
 )
 def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
     disponibilidad: Disponibilidad, viaje: Viaje
