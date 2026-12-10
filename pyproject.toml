@@ -33,7 +33,8 @@ fail_under = 45
 
 [tool.taskipy.tasks]
 lint = "ruff check ."
+format = "ruff format --check ."
 typecheck = "mypy ."
 test = "pytest"
-check = "task typecheck && task lint"
+check = "task typecheck && task lint && task format"
 install = "uv sync"
