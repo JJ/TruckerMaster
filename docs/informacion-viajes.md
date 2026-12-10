@@ -66,17 +66,9 @@ Ejemplo, Granada–Londres: unos 2.130 km por carretera. 2.130 / 630 ≈ 3,4, es
 
 Fuente de la distancia: [distanciaentre.org, Granada–Londres](https://www.distanciaentre.org/distancia-granada-londres/13209)
 
-### Viaje lejano y viajes seguidos
+### Viaje lejano
 
-Para detectar que a un camionero le tocan varios viajes lejanos seguidos (#151) hay que fijar qué es un viaje "lejano" y cuándo dos viajes son "seguidos". Los criterios son estos (#200):
-
-- **Viaje lejano**: el de transporte internacional, o el nacional con `distancia_km` mayor de 700. Es el mismo criterio con el que el convenio de Granada define el complemento de largo recorrido ("transporte internacional, o nacional habitual a más de 700 km de la base", art. 22.2, en la tabla de complementos del apartado 3).
-- **Viajes seguidos**: dos viajes de un mismo camionero son seguidos si son contiguos cuando se ordenan sus viajes por fecha, es decir, si no tiene ningún otro viaje entre ellos. No importa cuántos días haya entre ambos.
-
-Por qué se definen así:
-
-- `Viaje` solo guarda `distancia_km`; no guarda si es nacional o internacional ni dónde está la base. Mientras el modelo no recoja el ámbito (#209), solo se puede aplicar el criterio de la distancia, y un viaje internacional de menos de 700 km (por ejemplo, a Portugal) no se detectaría como lejano.
-- No se mide "seguidos" con una ventana de días porque el modelo no guarda cuándo termina cada viaje, y la duración solo se estima (apartado 2). Tampoco hace falta para lo que cuenta la HU_01 ("de seguido"): que a un camionero le asignen un viaje lejano justo después de otro.
+La HU_01 se queja de los viajes "lejanos" sin decir cuándo un viaje lo es. Se usa la definición del convenio de Granada para el complemento de largo recorrido (art. 22.2, en la tabla de complementos del apartado 3): **transporte internacional, o nacional habitual a más de 700 km de la base**.
 
 ## 3. Cuánto cobra el conductor
 
