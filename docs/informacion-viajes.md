@@ -153,10 +153,11 @@ El modelo tiene un campo `Viaje.rentabilidad_euros`, pero no dice si es lo que e
 - **Disponibilidad** (`Disponibilidad`).
 - **Horas de conducción que le quedan**: el viaje tiene que caber en lo que le falta para las 56 h semanales y las 90 h en dos semanas.
 - **Vuelta a casa**: el viaje tiene que terminar a tiempo de cumplir el regreso cada 4 semanas (3 tras dos descansos reducidos seguidos) y los descansos semanales en el domicilio del convenio (7 de 12 en nacional, 5 de 12 en internacional).
+- **Distancia máxima** que acepta el camionero (`Preferencias.distancia_max_km`, #182).
+- **Mercancía especial**: solo se le asigna a quien la acepta (`Preferencias.acepta_mercancia_especial`, #192).
 
 ### Criterios de reparto (lo que se intenta equilibrar entre camioneros)
 
-- **Preferencia de distancia** (`Preferencias.distancia_max_km`).
 - **Ingresos acumulados** de cada camionero en un periodo (#177), a partir del historial de viajes que guarda la Oficina (`Oficina.viajes_por_camionero`).
 - **Tiempo en casa acumulado** de cada camionero (#151).
 
