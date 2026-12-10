@@ -7,8 +7,8 @@ MIN_COVERAGE = 45
 
 class TestInfra(unittest.TestCase):
     @classmethod
-    def setUpClass(test_case) -> None:
-        test_case.config = tomllib.loads(
+    def setUpClass(cls) -> None:
+        cls.config = tomllib.loads(
             (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         )
 
