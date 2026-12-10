@@ -19,4 +19,3 @@ class Oficina:
         if fecha in viajes:
             raise ValueError("El camionero ya tiene un viaje ese día")
         viajes[fecha] = viaje
-
