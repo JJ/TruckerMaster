@@ -25,7 +25,8 @@ pythonpath = ["src"]
 
 [tool.taskipy.tasks]
 lint = "ruff check ."
+format = "ruff format --check ."
 typecheck = "mypy ."
 test = "pytest --cov=src --cov-report=term-missing --cov-fail-under=45"
-check = "task typecheck && task lint"
+check = "task typecheck && task lint && task format"
 install = "uv sync"
