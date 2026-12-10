@@ -126,4 +126,4 @@ def test_camioneros_que_pueden_hacer_un_viaje_ese_dia() -> None:
     oficina.camioneros_por_identificador["Lola"] = manolo
     oficina.asignar("Lola", FECHA, VIAJE)
 
-    assert oficina.camioneros_que_pueden_hacer(FECHA, VIAJE) == [NOMBRE]
+    assert_that(oficina.camioneros_que_pueden_hacer(FECHA, VIAJE)).is_equal_to([NOMBRE])
