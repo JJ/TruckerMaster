@@ -120,3 +120,15 @@ def test_asignar_un_segundo_viaje_el_mismo_dia_da_error() -> None:
     with pytest.raises(ValueError, match="ya tiene un viaje ese día"):
         oficina.asignar(NOMBRE, FECHA, replace(VIAJE, identificador="VIAJE-101"))
     assert oficina.viajes_por_camionero[NOMBRE] == {FECHA: VIAJE}
+
+
+def test_camioneros_que_pueden_hacer_un_viaje_ese_dia() -> None:
+    oficina = oficina_con_un_camionero(Disponibilidad.DISPONIBLE_EN_TERMINAL)
+    manolo = oficina.camioneros_por_identificador[NOMBRE]
+    oficina.camioneros_por_identificador["Pepe"] = replace(
+        manolo, disponibilidad=Disponibilidad.NO_DISPONIBLE
+    )
+    oficina.camioneros_por_identificador["Lola"] = manolo
+    oficina.asignar("Lola", FECHA, VIAJE)
+
+    assert oficina.camioneros_que_pueden_hacer(FECHA, VIAJE) == [NOMBRE]

@@ -28,3 +28,11 @@ class Oficina:
         if fecha in viajes:
             raise ValueError("El camionero ya tiene un viaje ese día")
         viajes[fecha] = viaje
+
+    def camioneros_que_pueden_hacer(self, fecha: date, viaje: Viaje) -> list[str]:
+        return [
+            nombre
+            for nombre in self.camioneros_por_identificador
+            if self.puede_hacer(nombre, viaje)
+            and fecha not in self.viajes_por_camionero.get(nombre, {})
+        ]
