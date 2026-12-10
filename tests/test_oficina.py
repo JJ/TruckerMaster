@@ -10,7 +10,7 @@ from oficina import Oficina
 from preferencias import Preferencias
 from viaje import Viaje
 
-IDENTIFICADOR = "CAM-01"
+NOMBRE = "Manolo"
 FECHA = date(2026, 12, 3)
 VIAJE = Viaje(
     identificador="VIAJE-100",
@@ -30,7 +30,7 @@ def oficina_con_un_camionero(disponibilidad: Disponibilidad) -> Oficina:
         disponibilidad=disponibilidad,
     )
     return Oficina(
-        camioneros_por_identificador={IDENTIFICADOR: camionero},
+        camioneros_por_identificador={NOMBRE: camionero},
         viajes_por_camionero={},
     )
 
@@ -82,9 +82,9 @@ def test_creacion_oficina_vacia() -> None:
 def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
     oficina = oficina_con_un_camionero(Disponibilidad.DISPONIBLE_EN_TERMINAL)
 
-    oficina.asignar(IDENTIFICADOR, FECHA, VIAJE)
+    oficina.asignar(NOMBRE, FECHA, VIAJE)
 
-    assert oficina.viajes_por_camionero[IDENTIFICADOR] == {FECHA: VIAJE}
+    assert oficina.viajes_por_camionero[NOMBRE] == {FECHA: VIAJE}
 
 
 @pytest.mark.parametrize(
@@ -109,5 +109,5 @@ def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
     oficina = oficina_con_un_camionero(disponibilidad)
 
     with pytest.raises(ValueError, match="no puede hacer este viaje"):
-        oficina.asignar(IDENTIFICADOR, FECHA, viaje)
+        oficina.asignar(NOMBRE, FECHA, viaje)
     assert oficina.viajes_por_camionero == {}
