@@ -157,7 +157,7 @@ El modelo tiene un campo `Viaje.rentabilidad_euros`, pero no dice si es lo que e
 ### Criterios de reparto (lo que se intenta equilibrar entre camioneros)
 
 - **Preferencia de distancia** (`Preferencias.distancia_max_km`).
-- **Ingresos acumulados** de cada camionero en un periodo (#177), a partir del historial de viajes (`RegistroViaje`).
+- **Ingresos acumulados** de cada camionero en un periodo (#177), a partir del historial de viajes que guarda la Oficina (`Oficina.viajes_por_camionero`).
 - **Tiempo en casa acumulado** de cada camionero (#151).
 
 Para tener en cuenta todo esto habría que guardar, además de lo que ya está en el modelo: el ámbito y la duración estimada de cada viaje, las horas de conducción de cada camionero en la semana y en las dos últimas semanas, sus descansos semanales (dónde y de qué tipo) y la fecha de su último regreso a casa.
