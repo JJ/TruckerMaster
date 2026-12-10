@@ -10,6 +10,21 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "N", "B", "PLC2401", "ANN"]
+extend-select = [
+    "PT",   # flake8-pytest-style: estilo uniforme y rechazo de métodos unittest
+    "TID",  # flake8-tidy-imports: bloqueo explícito de APIs prohibidas
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"unittest.TestCase".msg = "Usa funciones test_* y assert nativo de pytest en lugar de unittest.TestCase."
+"unittest.main".msg = "Ejecuta los tests con pytest."
+
+[tool.ruff.lint.flake8-pytest-style]
+fixture-parentheses = false        # @pytest.fixture sin paréntesis vacíos (PT001)
+mark-parentheses = false           # @pytest.mark.slow sin paréntesis vacíos (PT023)
+parametrize-names-type = "tuple"   # @pytest.mark.parametrize(("a", "b"), [...]) (PT006)
+parametrize-values-type = "list"   # Lista de casos en parametrize (PT007)
+raises-require-match-for = ["ValueError", "TypeError", "RuntimeError", "Exception"]
 
 [dependency-groups]
 dev = [
