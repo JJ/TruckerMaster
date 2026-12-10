@@ -66,6 +66,10 @@ Ejemplo, Granada–Londres: unos 2.130 km por carretera. 2.130 / 630 ≈ 3,4, es
 
 Fuente de la distancia: [distanciaentre.org, Granada–Londres](https://www.distanciaentre.org/distancia-granada-londres/13209)
 
+### Viaje lejano
+
+La HU_01 se queja de los viajes "lejanos" sin decir cuándo un viaje lo es. Se usa la definición del convenio de Granada para el complemento de largo recorrido (art. 22.2, en la tabla de complementos del apartado 3): **transporte internacional, o nacional habitual a más de 700 km de la base**.
+
 ## 3. Cuánto cobra el conductor
 
 ### A quién se aplica el convenio
