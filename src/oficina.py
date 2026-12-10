@@ -13,12 +13,15 @@ class Oficina:
     camioneros_por_identificador: dict[str, Camionero]
     viajes_por_camionero: dict[str, ViajesPorFecha]
 
-    def puede_hacer(self, nombre: str) -> bool:
+    def puede_hacer(self, nombre: str, viaje: Viaje) -> bool:
         camionero = self.camioneros_por_identificador[nombre]
-        return camionero.disponibilidad is not Disponibilidad.NO_DISPONIBLE
+        return (
+            camionero.disponibilidad is not Disponibilidad.NO_DISPONIBLE
+            and camionero.preferencias.acepta_mercancia(viaje.mercancia_especial)
+        )
 
     def asignar(self, nombre: str, fecha: date, viaje: Viaje) -> None:
-        if not self.puede_hacer(nombre):
+        if not self.puede_hacer(nombre, viaje):
             raise ValueError("El camionero no puede hacer este viaje")
         viajes = self.viajes_por_camionero.setdefault(nombre, {})
         viajes[fecha] = viaje
