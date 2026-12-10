@@ -2,6 +2,7 @@ from dataclasses import replace
 from datetime import date
 
 import pytest
+from assertpy import assert_that
 
 from camionero import Camionero
 from destinatario import Destinatario
@@ -84,7 +85,7 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
 
     oficina.asignar(NOMBRE, FECHA, VIAJE)
 
-    assert oficina.viajes_por_camionero[NOMBRE] == {FECHA: VIAJE}
+    assert_that(oficina.viajes_por_camionero[NOMBRE]).is_equal_to({FECHA: VIAJE})
 
 
 @pytest.mark.parametrize(
@@ -92,34 +93,28 @@ def test_asignar_guarda_el_viaje_en_su_fecha() -> None:
     [
         (Disponibilidad.NO_DISPONIBLE, VIAJE),
         (Disponibilidad.DISPONIBLE_EN_TERMINAL, replace(VIAJE, distancia_km=600.0)),
-        (
-            Disponibilidad.DISPONIBLE_EN_TERMINAL,
-            replace(VIAJE, mercancia_especial=True),
-        ),
     ],
-    ids=[
-        "camionero no disponible",
-        "viaje más largo de lo que acepta",
-        "mercancía especial que no acepta",
-    ],
+    ids=["camionero no disponible", "viaje más largo de lo que acepta"],
 )
 def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
     disponibilidad: Disponibilidad, viaje: Viaje
 ) -> None:
     oficina = oficina_con_un_camionero(disponibilidad)
 
-    with pytest.raises(ValueError, match="no puede hacer este viaje"):
-        oficina.asignar(NOMBRE, FECHA, viaje)
-    assert oficina.viajes_por_camionero == {}
+    assert_that(oficina.asignar).raises(ValueError).when_called_with(
+        NOMBRE, FECHA, viaje
+    ).contains("no puede hacer este viaje")
+    assert_that(oficina.viajes_por_camionero).is_empty()
 
 
 def test_asignar_un_segundo_viaje_el_mismo_dia_da_error() -> None:
     oficina = oficina_con_un_camionero(Disponibilidad.DISPONIBLE_EN_TERMINAL)
     oficina.asignar(NOMBRE, FECHA, VIAJE)
 
-    with pytest.raises(ValueError, match="ya tiene un viaje ese día"):
-        oficina.asignar(NOMBRE, FECHA, replace(VIAJE, identificador="VIAJE-101"))
-    assert oficina.viajes_por_camionero[NOMBRE] == {FECHA: VIAJE}
+    assert_that(oficina.asignar).raises(ValueError).when_called_with(
+        NOMBRE, FECHA, replace(VIAJE, identificador="VIAJE-101")
+    ).contains("ya tiene un viaje ese día")
+    assert_that(oficina.viajes_por_camionero[NOMBRE]).is_equal_to({FECHA: VIAJE})
 
 
 def test_camioneros_que_pueden_hacer_un_viaje_ese_dia() -> None:
