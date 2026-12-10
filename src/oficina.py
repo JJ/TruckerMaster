@@ -28,4 +28,7 @@ class Oficina:
             return False
         viajes = self.viajes_por_camionero.get(nombre, {})
         anterior = max((f for f in viajes if f < fecha), default=None)
-        return anterior is not None and viajes[anterior].es_lejano()
+        posterior = min((f for f in viajes if f > fecha), default=None)
+        return any(
+            viajes[f].es_lejano() for f in (anterior, posterior) if f is not None
+        )

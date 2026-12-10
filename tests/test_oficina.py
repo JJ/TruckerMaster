@@ -162,3 +162,23 @@ def test_camionero_sin_viajes_no_repite_viaje_lejano() -> None:
     repite = oficina.repetiria_viaje_lejano(NOMBRE, FECHA, VIAJE_LEJANO)
 
     assert_that(repite).is_false()
+
+
+def test_viaje_lejano_antes_de_otro_lejano_se_repite() -> None:
+    oficina = oficina_con_viajes({FECHA: VIAJE_LEJANO})
+
+    repite = oficina.repetiria_viaje_lejano(
+        NOMBRE, FECHA - timedelta(days=5), VIAJE_LEJANO
+    )
+
+    assert_that(repite).is_true()
+
+
+def test_viaje_lejano_antes_de_uno_corto_no_se_repite() -> None:
+    oficina = oficina_con_viajes({FECHA: VIAJE})
+
+    repite = oficina.repetiria_viaje_lejano(
+        NOMBRE, FECHA - timedelta(days=5), VIAJE_LEJANO
+    )
+
+    assert_that(repite).is_false()
