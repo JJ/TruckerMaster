@@ -116,17 +116,17 @@ Los importes son los mismos para 2024, 2025 y 2026. Cuándo se cobra cada parte:
 
 El salario base y los complementos mensuales no dependen de qué viaje haga el conductor. Lo que sí cambia con cada viaje es:
 
-- **Dietas**: dependen de los días fuera de casa y de si el viaje es nacional o internacional.
+- **Dietas**: dependen de los días fuera de casa y de si el viaje es nacional o internacional. Son dinero para los gastos del viaje (comida y alojamiento), no ingreso del conductor (#201).
 - **Nocturnidad**: depende de las horas trabajadas de noche.
 - **Horas extraordinarias y tiempo de presencia**: dependen de las esperas y de la duración de la jornada.
 
 De forma aproximada, lo que el conductor gana con un viaje es:
 
 ```
-ingreso_viaje ≈ días_fuera × dieta(ámbito) + horas_nocturnas × plus_nocturnidad + horas_extra × precio_hora_extra
+ingreso_viaje ≈ horas_nocturnas × plus_nocturnidad + horas_extra × precio_hora_extra
 ```
 
-Por ejemplo, un viaje de 9 días a Reino Unido supone unos 9 × 60 = 540 € en dietas, y uno nacional de 2 días, 2 × 43,25 = 86,50 €. **Los viajes que más dinero le dejan al conductor son los largos, que son también los que más tiempo le tienen fuera de casa.** Los dos problemas de la HU_01 están relacionados: repartir el dinero de forma justa (#177) y repartir los viajes largos (#151) tiran en sentidos opuestos, y hay que tratarlos juntos.
+Por ejemplo, un viaje de 9 días a Reino Unido supone unos 9 × 60 = 540 € en dietas, y uno nacional de 2 días, 2 × 43,25 = 86,50 €, pero ese dinero se va en comer y dormir fuera y no le queda al conductor. **Que un viaje sea largo no quiere decir que le deje más dinero: lo que gana depende de las horas de noche y extra que haga, no de los días fuera.** Por eso repartir el dinero de forma justa (#177) y repartir los viajes largos (#151) son dos problemas distintos.
 
 ## 4. Coste de los viajes para la empresa
 
@@ -143,7 +143,7 @@ Con lo anterior, al asignar un viaje a un camionero hay que tener en cuenta tres
 
 - **Ámbito**: nacional o internacional.
 - **Duración estimada** (en días): a partir de la distancia (`distancia_km`), con el cálculo del apartado 2.
-- **Ingreso del conductor por el viaje**: a partir de la duración y del ámbito, con las dietas del apartado 3.
+- **Ingreso del conductor por el viaje**: a partir de las horas nocturnas y las horas extra del viaje, con los complementos del apartado 3. Las dietas no cuentan (#201).
 
 El modelo tiene un campo `Viaje.rentabilidad_euros`, pero no dice si es lo que el viaje le deja a la empresa (apartado 4) o lo que gana el conductor (apartado 3). Para #177 lo que importa es lo segundo. Hay que decidir qué significa y, si hace falta, separarlo en dos datos.
 
