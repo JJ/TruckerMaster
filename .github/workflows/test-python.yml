@@ -14,8 +14,10 @@ jobs:
         uses: astral-sh/setup-uv@v3
       - name: Instalar las dependencias
         run: uv run task install
-      - name: Comprobar el formato con Ruff
+      - name: Comprobar el estilo con Ruff
         run: uv run task lint
+      - name: Comprobar el formato con Ruff
+        run: uv run task format
       - name: Comprobar los tipos con MyPy si hay archivos Python
         run: |
           if [ -n "$(git ls-files '*.py')" ]; then uv run task typecheck; fi

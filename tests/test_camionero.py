@@ -11,14 +11,10 @@ def test_camionero_initialization() -> None:
     disponibilidad_mock = Mock(spec=Disponibilidad)
 
     camionero = Camionero(
-        identificador="DRV-001",
-        nombre="Ana García",
         preferencias=preferencias_mock,
         disponibilidad=disponibilidad_mock,
     )
 
     assert is_dataclass(camionero)
-    assert camionero.identificador == "DRV-001"
-    assert camionero.nombre == "Ana García"
     assert camionero.preferencias is preferencias_mock
     assert camionero.disponibilidad is disponibilidad_mock
