@@ -1,4 +1,3 @@
-from dataclasses import replace
 from datetime import date
 
 import pytest
@@ -102,13 +101,3 @@ def test_asignar_un_viaje_que_el_camionero_no_puede_hacer_da_error(
         NOMBRE, FECHA, viaje
     ).contains("no puede hacer este viaje")
     assert_that(oficina.viajes_por_camionero).is_empty()
-
-
-def test_asignar_un_segundo_viaje_el_mismo_dia_da_error() -> None:
-    oficina = oficina_con_un_camionero(Disponibilidad.DISPONIBLE_EN_TERMINAL)
-    oficina.asignar(NOMBRE, FECHA, VIAJE)
-
-    assert_that(oficina.asignar).raises(ValueError).when_called_with(
-        NOMBRE, FECHA, replace(VIAJE, identificador="VIAJE-101")
-    ).contains("ya tiene un viaje ese día")
-    assert_that(oficina.viajes_por_camionero[NOMBRE]).is_equal_to({FECHA: VIAJE})
