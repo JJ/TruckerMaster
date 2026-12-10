@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MIN_COVERAGE = 45
 
+
 class TestInfra(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
