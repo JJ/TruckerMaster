@@ -22,3 +22,10 @@ class Oficina:
             raise ValueError("El camionero no puede hacer este viaje")
         viajes = self.viajes_por_camionero.setdefault(nombre, {})
         viajes[fecha] = viaje
+
+    def repetiria_viaje_lejano(self, nombre: str, fecha: date, viaje: Viaje) -> bool:
+        if not viaje.es_lejano():
+            return False
+        viajes = self.viajes_por_camionero.get(nombre, {})
+        anterior = max((f for f in viajes if f < fecha), default=None)
+        return anterior is not None and viajes[anterior].es_lejano()
